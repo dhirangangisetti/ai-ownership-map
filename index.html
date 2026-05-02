@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Owns AI — Ownership, Capital &amp; Conflicts 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0b0b;--surface:#141414;--surface2:#1c1c1c;
+  --border:#2a2a2a;--text:#e8e4de;--muted:#7a7570;
+  --accent:#d4a853;--red:#e05252;--blue:#5b9bd5;--green:#5bbf7a;--purple:#9b7fd4;
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+
+/* HERO */
+.hero{max-width:820px;margin:0 auto;padding:80px 32px 56px;border-bottom:1px solid var(--border)}
+.hero-label{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.1;color:#f0ece6;margin-bottom:24px;letter-spacing:-.02em}
+.hero-deck{font-size:19px;line-height:1.65;color:#b0aa9f;font-weight:300;max-width:660px;margin-bottom:12px}
+.hero-meta{margin-top:32px;font-size:13px;color:var(--muted);display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.honest-note{margin-top:24px;padding:14px 18px;background:var(--surface);border-left:3px solid var(--border);font-size:13px;color:var(--muted);line-height:1.6;max-width:660px;border-radius:0 3px 3px 0}
+.honest-note strong{color:#8b949e}
+
+/* KPI STRIP */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.kpi{background:var(--bg);padding:28px 24px}
+.kpi-label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.kpi-value{font-family:'Playfair Display',Georgia,serif;font-size:34px;font-weight:700;color:#f0ece6;line-height:1;margin-bottom:6px}
+.kpi-sub{font-size:11px;color:var(--muted)}
+
+/* TAB NAV */
+.tab-nav{border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.tab-nav-inner{display:flex;max-width:1100px;margin:0 auto;padding:0 32px}
+.tab-btn{background:none;border:none;color:var(--muted);font-family:'Inter',sans-serif;font-size:13px;font-weight:500;padding:16px 22px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-panel{display:none;padding:44px 0 80px}
+.tab-panel.active{display:block}
+.constrain{max-width:1100px;margin:0 auto;padding:0 32px}
+
+/* SECTION HEADER */
+.section-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(20px,2.5vw,26px);font-weight:700;color:#f0ece6;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--muted);margin-bottom:32px;max-width:620px;line-height:1.65}
+
+/* COMPANY GRID */
+.company-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1px;background:var(--border)}
+.co-card{background:var(--bg);padding:28px 24px;transition:background .15s}
+.co-card:hover{background:#0e0e0e}
+.co-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.co-name{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:#f0ece6;margin-bottom:5px}
+.co-type{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:3px 8px;border:1px solid var(--border);border-radius:2px;display:inline-block}
+.co-val{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700;color:var(--accent);line-height:1}
+.co-val-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;text-align:right}
+.co-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.co-stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.co-stat-val{font-size:15px;font-weight:600;color:var(--text)}
+.own-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.own-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.own-entity{font-size:11px;color:var(--muted);width:130px;flex-shrink:0}
+.own-bar-wrap{flex:1;background:var(--surface2);border-radius:1px;height:4px;overflow:hidden}
+.own-bar{height:100%;border-radius:1px;transition:width .4s ease}
+.own-pct{font-size:11px;color:var(--text);font-weight:500;width:30px;text-align:right;flex-shrink:0}
+.co-flag{margin-top:18px;padding:12px 14px;font-size:12px;line-height:1.6}
+.co-flag.red{border-left:2px solid var(--red);background:rgba(224,82,82,.05);color:#a89090}
+.co-flag.amber{border-left:2px solid var(--accent);background:rgba(212,168,83,.05);color:#a89660}
+.co-flag.blue{border-left:2px solid var(--blue);background:rgba(91,155,213,.05);color:#8099b0}
+.co-flag strong{color:var(--text)}
+
+/* CHARTS */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.chart-wrap{background:var(--surface);border:1px solid var(--border);border-radius:3px;overflow:hidden}
+.chart-header{padding:18px 20px 4px;font-size:13px;font-weight:600;color:var(--text)}
+.chart-sub{padding:0 20px 4px;font-size:12px;color:var(--muted)}
+.chart-note{padding:4px 20px 14px;font-size:11px;color:var(--muted);font-style:italic;line-height:1.55}
+
+/* FOLLOW THE MONEY */
+.money-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.money-card{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:26px}
+.money-tag{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.money-num{font-family:'Playfair Display',Georgia,serif;font-size:52px;font-weight:700;line-height:1;margin-bottom:10px}
+.money-num.red{color:var(--red)}
+.money-num.amber{color:var(--accent)}
+.money-num.blue{color:var(--blue)}
+.money-num.green{color:var(--green)}
+.money-title{font-size:15px;font-weight:600;color:#f0ece6;margin-bottom:10px;line-height:1.35}
+.money-body{font-size:13px;color:var(--muted);line-height:1.75}
+
+/* MATRIX */
+.matrix-wrap{overflow-x:auto}
+table.matrix{width:100%;border-collapse:collapse;font-size:12px}
+table.matrix th{background:var(--surface);padding:10px 14px;text-align:left;color:var(--muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border);white-space:nowrap}
+table.matrix td{padding:10px 12px;border-bottom:1px solid var(--surface2);vertical-align:top;color:var(--text);white-space:nowrap}
+table.matrix tr:hover td{background:var(--surface)}
+table.matrix td:first-child{font-weight:500;min-width:160px}
+.dot-yes{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-bottom:2px}
+.dot-no{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--surface2)}
+.cell-note{display:block;font-size:10px;color:var(--muted);margin-top:2px;font-weight:400}
+.col-center{text-align:center}
+.overlap-count{font-weight:700;text-align:center}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:52px 0 64px}
+.footer-title{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:#f0ece6;margin-bottom:16px}
+.footer-body{font-size:13px;color:var(--muted);line-height:1.9;max-width:700px}
+.footer-body strong{color:#8b949e}
+.footer-links{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 24px;border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:500;border-radius:2px;transition:border-color .18s,color .18s;font-family:'Inter',sans-serif;text-decoration:none;cursor:pointer;background:none}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:#0b0b0b;font-weight:600}
+.btn.fill:hover{background:#d9b060;color:#0b0b0b}
+
+@media(max-width:760px){
+  .constrain{padding:0 16px}
+  .tab-nav-inner{padding:0 16px;overflow-x:auto}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .charts-grid{grid-template-columns:1fr}
+  .money-grid{grid-template-columns:1fr}
+  .company-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-label">Capital &amp; Ownership Research &nbsp;·&nbsp; May 2026</div>
+  <h1>Who actually owns<br>the AI industry.</h1>
+  <p class="hero-deck">Nine companies. $2.4 trillion in combined private valuations. A web of investors who back competing labs simultaneously, founders who own zero equity in companies they run, and sovereign wealth funds quietly taking positions across the board.</p>
+  <p class="hero-deck">This is a map of the money — not the hype. Where it came from, who controls it, and what the structural entanglements actually mean.</p>
+  <div class="hero-meta">
+    <span>Dhiran Gangisetti</span>
+    <span style="color:var(--border)">|</span>
+    <span>May 2026</span>
+    <span style="color:var(--border)">|</span>
+    <span>9 companies covered</span>
+    <span style="color:var(--border)">|</span>
+    <span>$2.4T in standalone valuations</span>
+  </div>
+  <div class="honest-note">
+    <strong>Methodology:</strong> Valuations are the most recently reported figures as of May 2026. ARR figures are annualised run-rates and should be treated as estimates — private companies disclose selectively. Ownership percentages are derived from public filings, earnings calls, and reported term sheets. They are approximate and may not sum to 100% due to option pools and undisclosed tranches.
+  </div>
+</header>
+
+<!-- ═══ KPI STRIP ══════════════════════════════════════════════════════════ -->
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="kpi-label">Combined Standalone Valuation</div>
+    <div class="kpi-value">$2.4T</div>
+    <div class="kpi-sub">7 independently valued AI cos.</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">OpenAI — Latest Valuation</div>
+    <div class="kpi-value">$852B</div>
+    <div class="kpi-sub">March 2026 · $122B round</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Anthropic — Mooted Round</div>
+    <div class="kpi-value">$900B</div>
+    <div class="kpi-sub">Under consideration · April 2026</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Big Tech AI Capex 2026</div>
+    <div class="kpi-value">$725B</div>
+    <div class="kpi-sub">Google + Meta + Amazon + MSFT</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">xAI + SpaceX Merger</div>
+    <div class="kpi-value">$1.25T</div>
+    <div class="kpi-sub">Feb 2026 all-stock deal</div>
+  </div>
+</div>
+
+<!-- ═══ TAB NAV ════════════════════════════════════════════════════════════ -->
+<nav class="tab-nav">
+  <div class="tab-nav-inner">
+    <button class="tab-btn active" data-tab="companies">Companies</button>
+    <button class="tab-btn" data-tab="charts">Charts</button>
+    <button class="tab-btn" data-tab="money">Follow the Money</button>
+    <button class="tab-btn" data-tab="matrix">Investor Matrix</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══ TAB: COMPANIES ════════════════════════════════════════════════════ -->
+<section class="tab-panel active" id="tab-companies">
+  <div class="constrain">
+    <p class="section-title">Company Profiles</p>
+    <p class="section-sub">Ownership breakdown, financials, and structural flags for each major AI company. Hover ownership bars to see entity notes.</p>
+    <div class="company-grid" id="company-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ TAB: CHARTS ═══════════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-charts">
+  <div class="constrain">
+    <p class="section-title">Comparative Financials</p>
+    <p class="section-sub">Valuation, ARR, funding, and revenue multiples across standalone AI companies. Google DeepMind and Meta AI are excluded — they have no independent valuation.</p>
+    <div class="charts-grid">
+      <div class="chart-wrap">
+        <div class="chart-header">Private Valuation</div>
+        <div class="chart-sub">Most recently reported, USD billions</div>
+        <div id="chart-val" style="height:360px"></div>
+        <div class="chart-note">Anthropic reflects Feb 2026 closed round at $380B. A $900B round was under consideration in April 2026.</div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-header">Annual Recurring Revenue (ARR)</div>
+        <div class="chart-sub">Annualised run-rate, est. Q1 2026, USD billions</div>
+        <div id="chart-arr" style="height:360px"></div>
+        <div class="chart-note">Figures from Sacra, Pitchbook, and company disclosures. Treat as approximate — private companies disclose selectively.</div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-header">Total Funding Raised</div>
+        <div class="chart-sub">Cumulative capital committed, USD billions</div>
+        <div id="chart-fund" style="height:360px"></div>
+        <div class="chart-note">Scale AI includes Meta's $14.3B strategic investment. OpenAI includes all committed rounds through March 2026 including Microsoft, SoftBank, Amazon, and NVIDIA.</div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-header">Valuation / ARR Multiple</div>
+        <div class="chart-sub">Times ARR investors are paying per dollar of revenue</div>
+        <div id="chart-mult" style="height:360px"></div>
+        <div class="chart-note">Higher multiple = more speculative pricing relative to current revenue. xAI and Mistral are priced on future potential, not current ARR.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TAB: FOLLOW THE MONEY ════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-money">
+  <div class="constrain">
+    <p class="section-title">Follow the Money</p>
+    <p class="section-sub">Nine structural anomalies, conflicts of interest, and entanglements that don't lead the funding headlines — but probably should.</p>
+    <div class="money-grid" id="money-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ TAB: MATRIX ═══════════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-matrix">
+  <div class="constrain">
+    <p class="section-title">Cross-Investment Matrix</p>
+    <p class="section-sub">Which institutional investors are simultaneously funding competing AI companies. Every dot is a confirmed investment relationship. Overlap count ≥ 3 flagged in red.</p>
+    <div class="matrix-wrap">
+      <table class="matrix" id="matrix-table"></table>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:18px;line-height:1.7">
+      Sources: public filings, Bloomberg, TechCrunch, Sacra, Tracxn, Pitchbook, company announcements. Strategic investments (Amazon in OpenAI, Google in Anthropic) include cloud compute credits plus capital — not pure financial stakes. Percentages shown where disclosed. Data as of May 2026.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="constrain">
+    <div class="footer-title">About this research</div>
+    <div class="footer-body">
+      Built as part of a financial analytics and financial crime portfolio. All data sourced from public disclosures, Bloomberg, CNBC, TechCrunch, Fortune, Sacra, and company announcements as of May 2026. Private company valuations are inherently provisional — they represent the price at which investors agreed to transact, not market-clearing prices.<br><br>
+      <strong>Not investment advice.</strong> This is a structural analysis of capital flows and ownership, not a recommendation on any security or investment product. Always verify figures independently before relying on them.
+    </div>
+    <div class="footer-links">
+      <a class="btn" href="https://github.com/dhirangangisetti/ai-ownership-map" target="_blank">GitHub</a>
+      <a class="btn fill" href="https://www.linkedin.com/in/dhiran-gangisetti" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ DATA + RENDER ══════════════════════════════════════════════════════ -->
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+const COMPANIES = [
+  {
+    name: "OpenAI",
+    type: "PBC · For-Profit",
+    founded: 2015,
+    hq: "San Francisco, CA",
+    valuation: 852,
+    arrB: 24,
+    fundingB: 175,
+    structure: "OpenAI Foundation (nonprofit) → OpenAI Group PBC",
+    ownership: [
+      { entity: "Microsoft",            pct: 27, color: "#5b9bd5" },
+      { entity: "OpenAI Foundation",    pct: 26, color: "#d4a853" },
+      { entity: "SoftBank",             pct: 12, color: "#9b7fd4" },
+      { entity: "Amazon + NVIDIA",      pct: 8,  color: "#e08c3a" },
+      { entity: "Employees & Others",   pct: 27, color: "#4a6a4a" }
+    ],
+    flag: {
+      text: "Sam Altman holds zero equity in the $852B company he runs. Microsoft's $13B investment is now worth ~$228B — a 17.6× return on invested capital. The top five entities control 72% of OpenAI.",
+      type: "amber"
+    }
+  },
+  {
+    name: "Anthropic",
+    type: "PBC · Safety-Focused",
+    founded: 2021,
+    hq: "San Francisco, CA",
+    valuation: 380,
+    arrB: 19,
+    fundingB: 72.3,
+    structure: "Public Benefit Corporation. No nonprofit parent.",
+    ownership: [
+      { entity: "Google / Alphabet",        pct: 14, color: "#5bbf7a" },
+      { entity: "Amazon",                   pct: 8,  color: "#e08c3a" },
+      { entity: "Founders (Amodei et al.)", pct: 25, color: "#d4a853" },
+      { entity: "Institutional Investors",  pct: 53, color: "#4a6a4a" }
+    ],
+    flag: {
+      text: "Google owns 14% of Anthropic while competing directly with Gemini. Amazon owns ~8% while running its own AI stack. Both reported Anthropic stake appreciation as a material profit driver in Q1 2026 earnings — before either has sold a single share.",
+      type: "red"
+    }
+  },
+  {
+    name: "xAI (SpaceX)",
+    type: "Acquired · SpaceX Subsidiary",
+    founded: 2023,
+    hq: "San Francisco, CA",
+    valuation: 250,
+    arrB: 2,
+    fundingB: 26,
+    structure: "xAI acquired by SpaceX Feb 2026. All-stock deal. SpaceX at $1T + xAI at $250B = $1.25T combined.",
+    ownership: [
+      { entity: "Elon Musk / SpaceX",    pct: 54, color: "#d4a853" },
+      { entity: "NVIDIA",                pct: 5,  color: "#76b900" },
+      { entity: "Qatar Inv. Authority",  pct: 4,  color: "#5b9bd5" },
+      { entity: "Fidelity + Others",     pct: 37, color: "#4a6a4a" }
+    ],
+    flag: {
+      text: "xAI is now part of a $1.25T Musk empire spanning rockets, satellite internet, and AI — all privately held, with active US government contracts across every division, and no public accountability structure.",
+      type: "red"
+    }
+  },
+  {
+    name: "Google DeepMind",
+    type: "Subsidiary · Alphabet",
+    founded: 2010,
+    hq: "London / Mountain View",
+    valuation: null,
+    arrB: null,
+    fundingB: null,
+    structure: "100% owned by Alphabet Inc. (GOOGL). No independent valuation. Alphabet AI capex: $185B guidance for 2026.",
+    ownership: [
+      { entity: "Alphabet Inc. (100%)", pct: 100, color: "#5bbf7a" }
+    ],
+    flag: {
+      text: "Alphabet simultaneously owns 14% of Anthropic (Claude), funds Google DeepMind (Gemini), and runs Google Cloud AI. Three competing AI product lines. One parent company. With contractual obligations to a direct competitor.",
+      type: "amber"
+    }
+  },
+  {
+    name: "Meta AI",
+    type: "Division · Meta Platforms",
+    founded: 2023,
+    hq: "Menlo Park, CA",
+    valuation: null,
+    arrB: null,
+    fundingB: null,
+    structure: "Division of Meta Platforms Inc. (META). No independent valuation. 2026 AI capex guidance: $125–145B.",
+    ownership: [
+      { entity: "Meta Platforms (100%)", pct: 100, color: "#5b9bd5" }
+    ],
+    flag: {
+      text: "Meta is spending up to $145B on AI in 2026. When Zuckerberg was asked about ROI signals at Q1 2026 earnings, he described it as 'a very technical question'. Meta also holds 49% of Scale AI — which trains its competitors.",
+      type: "amber"
+    }
+  },
+  {
+    name: "Mistral AI",
+    type: "Series C · European",
+    founded: 2023,
+    hq: "Paris, France",
+    valuation: 13.8,
+    arrB: 0.1,
+    fundingB: 3.05,
+    structure: "French SAS. Europe's flagship sovereign AI company.",
+    ownership: [
+      { entity: "ASML (led Series C)", pct: 15, color: "#5b9bd5" },
+      { entity: "Founders",            pct: 30, color: "#d4a853" },
+      { entity: "Other Institutional", pct: 55, color: "#4a6a4a" }
+    ],
+    flag: {
+      text: "Mistral raised $830M in debt financing from seven banks in March 2026 to build datacenters in Paris and Sweden. The clearest non-US play in frontier AI — leaning into European data sovereignty as a structural moat.",
+      type: "blue"
+    }
+  },
+  {
+    name: "Cohere",
+    type: "Series C · Enterprise",
+    founded: 2019,
+    hq: "Toronto, Canada",
+    valuation: 7,
+    arrB: 0.24,
+    fundingB: 0.85,
+    structure: "Merged with Aleph Alpha (Germany) in 2026. Combined entity valued at ~$20B.",
+    ownership: [
+      { entity: "Radical Ventures",    pct: 18, color: "#9b7fd4" },
+      { entity: "Inovia Capital",      pct: 10, color: "#5b9bd5" },
+      { entity: "Founders + Employees",pct: 35, color: "#d4a853" },
+      { entity: "Other Institutional", pct: 37, color: "#4a6a4a" }
+    ],
+    flag: {
+      text: "Cohere merged with German AI lab Aleph Alpha in 2026 to form a $20B transatlantic 'sovereign AI' challenger. CEO Aidan Gomez has publicly signalled an IPO is coming. The only lab in this list actively courting non-US enterprise as primary market.",
+      type: "blue"
+    }
+  },
+  {
+    name: "Perplexity AI",
+    type: "Series E · AI Search",
+    founded: 2022,
+    hq: "San Francisco, CA",
+    valuation: 20,
+    arrB: 0.5,
+    fundingB: 1.72,
+    structure: "Private corporation. Positioning as AI-native search replacing traditional engines.",
+    ownership: [
+      { entity: "SoftBank",          pct: 12, color: "#9b7fd4" },
+      { entity: "IVP + NEA",         pct: 14, color: "#5b9bd5" },
+      { entity: "Founders + Others", pct: 74, color: "#d4a853" }
+    ],
+    flag: {
+      text: "Perplexity hit $500M ARR in April 2026 — up 335% year-on-year — after launching its AI agent product. SoftBank's presence links it directly to the same investor holding 11.66% of OpenAI, its closest rival.",
+      type: "blue"
+    }
+  },
+  {
+    name: "Scale AI",
+    type: "Series F · Data Infrastructure",
+    founded: 2016,
+    hq: "San Francisco, CA",
+    valuation: 29,
+    arrB: 0.87,
+    fundingB: 15.3,
+    structure: "Meta holds 49% via $14.3B investment. Founder Alexandr Wang departed to become Meta's Chief AI Officer.",
+    ownership: [
+      { entity: "Meta Platforms",         pct: 49, color: "#5b9bd5" },
+      { entity: "Alexandr Wang (founder)",pct: 15, color: "#d4a853" },
+      { entity: "Sequoia + Others",       pct: 36, color: "#4a6a4a" }
+    ],
+    flag: {
+      text: "Meta paid $14.3B for 49% of Scale AI — technically 'not an acquisition'. Scale's founder then left to become Meta's Chief AI Officer. Scale now supplies training data to Meta's direct competitors, while Meta's people run the company's former leadership. Independence is structural fiction.",
+      type: "red"
+    }
+  }
+];
+
+const MONEY_CARDS = [
+  {
+    num: "Zero",  color: "red",
+    tag: "Governance Anomaly",
+    title: "Sam Altman runs an $852B company and owns none of it",
+    body: "OpenAI's CEO holds zero equity in the PBC. When OpenAI converted from nonprofit to public benefit corporation, Altman received no stake — and is now separately negotiating for one. The most powerful AI company in the world has a CEO financially decoupled from its outcomes. Meanwhile, the OpenAI Foundation — a nonprofit — holds 26%."
+  },
+  {
+    num: "14%", color: "amber",
+    tag: "Conflict of Interest",
+    title: "Google owns 14% of Anthropic and competes with it directly",
+    body: "Alphabet has invested billions in Anthropic (Claude) while funding Google DeepMind (Gemini) in-house. In Q1 2026 earnings, Alphabet's Anthropic stake appreciation was cited as a material profit driver before Alphabet has sold a single share. Google is booking paper gains on a competitor, while that competitor's cloud workloads run on Google Cloud infrastructure."
+  },
+  {
+    num: "49%", color: "red",
+    tag: "Quasi-Acquisition",
+    title: "Meta's 'minority investment' in Scale AI doesn't hold up to scrutiny",
+    body: "Meta paid $14.3B for 49% of Scale AI in 2025. Scale's founder Alexandr Wang then departed to run Meta Superintelligence Labs as Chief AI Officer. Scale now operates as an independent company that trains Meta's competitors, using data infrastructure that is nearly half-owned by Meta. The independence framing is paper-thin."
+  },
+  {
+    num: "$1.25T", color: "amber",
+    tag: "Empire Risk",
+    title: "xAI, SpaceX, Grok, Starlink — one empire, no public accountability",
+    body: "SpaceX acquired xAI in February 2026. Musk now controls rockets (US government launch contracts), satellite internet (Starlink), AI models (Grok), and DOGE advisory access — all within a single privately-held structure. No public shareholders. No board independent of Musk. No separation between government-contracted assets and consumer AI products."
+  },
+  {
+    num: "17.6×", color: "green",
+    tag: "Investment Return",
+    title: "Microsoft turned $13B into $228B in seven years",
+    body: "Microsoft's equity stake in OpenAI — built across three rounds from 2019 to 2023 — is now worth approximately $228B at the March 2026 valuation. That's a 17.6× return on invested capital. The 2019 entry was framed as a computing partnership. It became the best VC bet in modern tech history, executing via Azure integration rather than pure financial speculation."
+  },
+  {
+    num: "$725B", color: "red",
+    tag: "Capex Black Hole",
+    title: "Big Tech is spending $725B on AI in 2026. Return on that spend is unclear",
+    body: "Google, Amazon, Microsoft, and Meta plan to spend a combined $725 billion on AI infrastructure in 2026 — up 77% from last year's $410B record. When Meta's Zuckerberg was asked about return signals at Q1 2026 earnings, he described the question as 'very technical'. Spending is growing faster than any visible monetisation pathway, with no exit ramp in sight."
+  },
+  {
+    num: "$900B", color: "amber",
+    tag: "Valuation Velocity",
+    title: "Anthropic may become the world's most valuable AI startup in months",
+    body: "In late April 2026, Bloomberg reported Anthropic was weighing funding offers at over $900B — which would leapfrog OpenAI at its March 2026 valuation. This represents a 2.4× jump from its $380B February round in under three months. The velocity of valuation inflation has materially decoupled from ARR growth, which itself was up 1,400% year-on-year."
+  },
+  {
+    num: "8×", color: "blue",
+    tag: "Dual Exposure",
+    title: "Amazon is invested in both OpenAI and Anthropic at the same time",
+    body: "Amazon anchored OpenAI's February 2026 $110B round with a $50B commitment, and holds approximately 8% of Anthropic — an investment now worth over $70B. AWS powers both companies' inference workloads. Amazon is not just an investor. It is the infrastructure layer for two competing labs it partially owns, extracting margin whether either wins or loses."
+  },
+  {
+    num: "3+", color: "blue",
+    tag: "Sovereign Positioning",
+    title: "Qatar, Abu Dhabi, and Saudi funds are in nearly every major AI lab",
+    body: "The Qatar Investment Authority holds disclosed stakes in xAI (Series E), Anthropic (Series G), and participated in OpenAI's $122B round. Abu Dhabi's MGX is in both xAI and Anthropic. Saudi Arabia's PIF is actively seeking positions. Gulf sovereign funds are not diversifying across the AI sector — they are acquiring strategic optionality in every major Western AI lab simultaneously."
+  }
+];
+
+const MATRIX = {
+  investors: [
+    "Microsoft","Amazon (AWS)","Google / Alphabet","SoftBank","NVIDIA",
+    "Sequoia Capital","Meta Platforms","Qatar Inv. Authority","Abu Dhabi MGX",
+    "Fidelity","Founders Fund","BlackRock","Coatue"
+  ],
+  companies: ["OpenAI","Anthropic","xAI","Mistral","Cohere","Perplexity","Scale AI"],
+  inv: {
+    "Microsoft":           [1,0,0,0,0,0,0],
+    "Amazon (AWS)":        [1,1,0,0,0,0,0],
+    "Google / Alphabet":   [0,1,0,0,0,0,0],
+    "SoftBank":            [1,0,0,0,0,1,0],
+    "NVIDIA":              [1,1,1,0,0,0,0],
+    "Sequoia Capital":     [1,1,0,0,0,0,1],
+    "Meta Platforms":      [0,0,0,0,0,0,1],
+    "Qatar Inv. Authority":[1,1,1,0,0,0,0],
+    "Abu Dhabi MGX":       [1,1,0,0,0,0,0],
+    "Fidelity":            [1,1,1,0,0,0,0],
+    "Founders Fund":       [1,1,0,0,0,0,0],
+    "BlackRock":           [1,1,0,0,0,0,0],
+    "Coatue":              [0,1,0,1,0,0,0]
+  },
+  notes: {
+    "Microsoft":           ["27% stake","","","","","",""],
+    "Amazon (AWS)":        ["$50B · anchor","~8% stake","","","","",""],
+    "Google / Alphabet":   ["","14% stake","","","","",""],
+    "SoftBank":            ["11.66%","","","","","~12%",""],
+    "NVIDIA":              ["$30B round","Series G","Series E","","","",""],
+    "Sequoia Capital":     ["early rounds","Series G","","","","","early"],
+    "Meta Platforms":      ["","","","","","","49% stake"],
+    "Qatar Inv. Authority":["$122B round","Series G","Series E","","","",""],
+    "Abu Dhabi MGX":       ["$122B round","Series G","","","","",""],
+    "Fidelity":            ["early","Series G","Series E","","","",""],
+    "Founders Fund":       ["early","Series G","","","","",""],
+    "BlackRock":           ["$122B round","Series G","","","","",""],
+    "Coatue":              ["","led Series G","","Series C","","",""]
+  }
+};
+
+// ── RENDER COMPANIES ─────────────────────────────────────────────────────────
+function renderCompanies() {
+  const grid = document.getElementById('company-grid');
+  grid.innerHTML = COMPANIES.map(co => {
+    const valStr  = co.valuation ? `$${co.valuation}B` : 'N/A';
+    const arrStr  = co.arrB  ? (co.arrB  >= 1 ? `$${co.arrB}B`  : `$${(co.arrB*1000).toFixed(0)}M`)  : 'N/A';
+    const fundStr = co.fundingB ? (co.fundingB >= 1 ? `$${co.fundingB}B` : `$${(co.fundingB*1000).toFixed(0)}M`) : 'N/A';
+
+    const ownRows = co.ownership.map(o => `
+      <div class="own-row">
+        <div class="own-entity">${o.entity}</div>
+        <div class="own-bar-wrap"><div class="own-bar" style="width:${o.pct}%;background:${o.color}"></div></div>
+        <div class="own-pct">${o.pct}%</div>
+      </div>`).join('');
+
+    return `
+<div class="co-card">
+  <div class="co-header">
+    <div>
+      <div class="co-name">${co.name}</div>
+      <div class="co-type">${co.type}</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0;padding-left:16px">
+      <div class="co-val">${valStr}</div>
+      <div class="co-val-label">Valuation</div>
+    </div>
+  </div>
+  <div class="co-stats">
+    <div>
+      <div class="co-stat-label">ARR (est.)</div>
+      <div class="co-stat-val">${arrStr}</div>
+    </div>
+    <div>
+      <div class="co-stat-label">Total Funding</div>
+      <div class="co-stat-val">${fundStr}</div>
+    </div>
+  </div>
+  <div>
+    <div class="own-label">Ownership Structure</div>
+    ${ownRows}
+  </div>
+  <div class="co-flag ${co.flag.type}">${co.flag.text}</div>
+</div>`;
+  }).join('');
+}
+
+// ── RENDER CHARTS ────────────────────────────────────────────────────────────
+const CHART_COS = COMPANIES.filter(c => c.valuation !== null);
+const PBG  = '#141414';
+const PMUT = '#7a7570';
+const PTXT = '#e8e4de';
+const PBRD = '#2a2a2a';
+const COLORS = ['#d4a853','#5b9bd5','#e05252','#5bbf7a','#9b7fd4','#e08c3a','#7a9eb0'];
+const cfg = { displayModeBar: false, responsive: true };
+const baseLayout = {
+  paper_bgcolor: PBG, plot_bgcolor: PBG,
+  font: { family:'Inter,system-ui,sans-serif', color:PTXT, size:12 },
+  margin: { t:16, b:36, l:100, r:70 },
+  xaxis: { gridcolor:PBRD, zerolinecolor:PBRD, tickfont:{color:PMUT,size:10} },
+  yaxis: { gridcolor:PBRD, autorange:'reversed', tickfont:{color:PMUT,size:11} }
+};
+
+let chartsRendered = false;
+function renderCharts() {
+  if (chartsRendered) return;
+  chartsRendered = true;
+  const names = CHART_COS.map(c => c.name);
+  const vals  = CHART_COS.map(c => c.valuation);
+  const arrs  = CHART_COS.map(c => c.arrB);
+  const funds = CHART_COS.map(c => c.fundingB);
+  const mults = CHART_COS.map(c => c.arrB ? +(c.valuation / c.arrB).toFixed(1) : 0);
+
+  const fmtB = v => v >= 1 ? `$${v}B` : `$${(v*1000).toFixed(0)}M`;
+
+  const bar = (x, y, texts, xTitle) => [{
+    type:'bar', orientation:'h', y, x,
+    marker:{ color:COLORS.slice(0,y.length), opacity:0.9 },
+    text:texts, textposition:'outside',
+    textfont:{ color:PTXT, size:11 }, cliponaxis:false
+  }];
+
+  const layout = xTitle => ({
+    ...baseLayout,
+    xaxis: { ...baseLayout.xaxis, title:{text:xTitle,font:{size:10,color:PMUT}} }
+  });
+
+  Plotly.newPlot('chart-val',  bar(vals,  names, vals.map(v=>`$${v}B`),   'USD Billions'), layout('USD Billions'), cfg);
+  Plotly.newPlot('chart-arr',  bar(arrs,  names, arrs.map(fmtB),          'USD Billions'), layout('USD Billions'), cfg);
+  Plotly.newPlot('chart-fund', bar(funds, names, funds.map(fmtB),         'USD Billions'), layout('USD Billions'), cfg);
+  Plotly.newPlot('chart-mult', bar(mults, names, mults.map(v=>v?`${v}×`:'N/A'), 'Val / ARR Multiple'), layout('Valuation / ARR Multiple'), cfg);
+}
+
+// ── RENDER MONEY CARDS ───────────────────────────────────────────────────────
+function renderMoney() {
+  document.getElementById('money-grid').innerHTML = MONEY_CARDS.map(m => `
+<div class="money-card">
+  <div class="money-tag">${m.tag}</div>
+  <div class="money-num ${m.color}">${m.num}</div>
+  <div class="money-title">${m.title}</div>
+  <div class="money-body">${m.body}</div>
+</div>`).join('');
+}
+
+// ── RENDER MATRIX ─────────────────────────────────────────────────────────────
+function renderMatrix() {
+  const { investors, companies, inv, notes } = MATRIX;
+  const header = `<tr>
+    <th>Investor</th>
+    ${companies.map(c=>`<th class="col-center">${c}</th>`).join('')}
+    <th class="col-center">Overlap</th>
+  </tr>`;
+  const rows = investors.map(investor => {
+    const cells = companies.map((_, i) => {
+      const has = inv[investor][i];
+      const note = notes[investor][i];
+      return `<td class="col-center">
+        ${has
+          ? `<span class="dot-yes" title="${note}"></span>${note ? `<span class="cell-note">${note}</span>` : ''}`
+          : `<span class="dot-no"></span>`
+        }
+      </td>`;
+    }).join('');
+    const count = inv[investor].reduce((a,b)=>a+b,0);
+    const cc = count >= 3 ? 'var(--red)' : count === 2 ? 'var(--accent)' : 'var(--muted)';
+    return `<tr><td>${investor}</td>${cells}<td class="overlap-count" style="color:${cc}">${count}</td></tr>`;
+  }).join('');
+  document.getElementById('matrix-table').innerHTML = header + rows;
+}
+
+// ── TABS ──────────────────────────────────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = document.getElementById('tab-' + btn.dataset.tab);
+    panel.classList.add('active');
+    if (btn.dataset.tab === 'charts') renderCharts();
+  });
+});
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderCompanies();
+renderMoney();
+renderMatrix();
+</script>
+
+</body>
+</html>
